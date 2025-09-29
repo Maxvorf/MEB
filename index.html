@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEB - Markdown Editor with Boundaries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Панель инструментов -->
+        <header class="toolbar">
+            <div class="logo">
+                <h1>MEB Editor</h1>
+            </div>
+            <div class="toolbar-actions">
+                <button id="theme-toggle" title="Переключить тему">☀</button>
+                <button id="settings-btn" title="Настройки">⚙</button>
+                <button id="file-btn" title="Файл">📁</button>
+                <button id="save-btn" title="Сохранить">💾</button>
+                <button id="preview-btn" title="Предпросмотр">👁</button>
+            </div>
+        </header>
+
+        <!-- Основная область -->
+        <div class="main-content">
+            <!-- Панель настроек -->
+            <aside class="settings-panel" id="settings-panel">
+                <div class="settings-section">
+                    <h3>📝 Тип контента</h3>
+                    <div class="setting-item">
+                        <label for="content-type">Выберите тип контента:</label>
+                        <select id="content-type" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 13px;">
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="push">PUSH</option>
+                            <option value="popup">Pop-up</option>
+                            <option value="notification">Notification</option>
+                            <option value="banner">Баннер</option>
+                            <option value="loyalty">Карта лояльности</option>
+                            <option value="whatsapp">WhatsApp/Telegram</option>
+                        </select>
+                    </div>
+                    <div id="content-limits-info" style="margin-top: 15px; padding: 12px; background: var(--bg-secondary); border-radius: 6px; font-size: 12px; line-height: 1.4;">
+                        <div id="content-description" style="margin-bottom: 10px; color: var(--text-secondary);"></div>
+                        <div id="content-limits" style="color: var(--text-primary);"></div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>🎨 Оформление</h3>
+                    <div class="setting-item">
+                        <label for="font-size">Размер шрифта:</label>
+                        <input type="range" id="font-size" min="10" max="24" value="14" step="1">
+                        <span id="font-size-value">14px</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="line-height">Межстрочный интервал:</label>
+                        <input type="range" id="line-height" min="1.0" max="2.0" value="1.5" step="0.1">
+                        <span id="line-height-value">1.5</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>💾 Экспорт</h3>
+                    <button id="export-markdown" class="export-btn">Экспорт Markdown</button>
+                    <button id="export-html" class="export-btn">Экспорт HTML</button>
+                    <button id="export-txt" class="export-btn">Экспорт TXT</button>
+                    <button id="export-pdf" class="export-btn">Экспорт PDF</button>
+                </div>
+            </aside>
+
+            <!-- Область редактора -->
+            <div class="editor-container">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-mode="edit">Редактирование</button>
+                    <button class="tab-btn" data-mode="preview">Предпросмотр</button>
+                    <button class="tab-btn" data-mode="split">Разделенный</button>
+                </div>
+
+                <div class="editor-wrapper">
+                    <!-- Редактор -->
+                    <div class="editor-panel" id="editor-panel">
+                        <div class="page-boundaries">
+                            <!-- Динамические поля контента -->
+                            <div id="content-fields" class="content-fields">
+                                <div class="editor-content" id="editor" contenteditable="true" spellcheck="false"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Предпросмотр -->
+                    <div class="preview-panel" id="preview-panel" style="display: none;">
+                        <div class="preview-content" id="preview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статус-бар -->
+        <footer class="status-bar">
+            <div class="stats">
+                <span id="char-count">Символов: 0</span>
+                <span id="word-count">Слов: 0</span>
+                <span id="content-limits-display"></span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span id="progress-text">0%</span>
+            </div>
+            <div class="status-info">
+                <span id="save-status">Сохранено</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
